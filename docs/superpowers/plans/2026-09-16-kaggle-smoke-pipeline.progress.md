@@ -174,3 +174,87 @@ Fait :
 - Budget : trois runs de 8 h (`max_hours`) consomment environ 24 h des 30 h hebdomadaires de GPU Kaggle. Chaque nouvelle session refait aussi manifeste, audit et extraction, sauf si le `--work-dir` précédent est remonté en input.
 
 Prochaine action : vérifier `smoke_report.json`, `val_summary.json` et les superpositions du run du 2026-11-25, puis les consigner ici. Ensuite, choisir les trois réglages et écrire leurs YAML avant de lancer.
+
+## Session 2026-11-30 — premier entraînement de référence et comparaison aux références simples
+
+Branche `kaggle-long-run` @ 2639270, aucun code du dépôt modifié. Rien commité par l'agent. Les heures sont en heure française ; les noms de run sont en UTC. Le code des références, les archives et les analyses sont dans `classical_baselines/` et `full_run/`, à côté du dépôt et **hors git**.
+
+### Tentatives et run officiel
+
+1. **Session interactive, interrompue, aucun score vu.** Entraînement démarré à 12 h 19 min 50 s (`unet_baseline_20261130-111950`). La page a perdu la connexion, puis la session a été remplacée par une nouvelle session vide, constatée vers 13 h 04 : cause, heure de coupure et nombre d'époques inconnus. Aucun fichier récupéré. L'extraction et la gate (0,9973) ne sont attestées que par la sortie de console copiée.
+2. **Version #1 en *Save & Run All*, jamais démarrée.** Restée « Queued » d'environ 12 h 45 à son annulation, au plus tard à 14 h 06 (heure exacte non notée). D'autres utilisateurs signalaient alors de longues attentes en T4 x2 ; aucune cause officielle trouvée.
+3. **Run officiel, en session interactive : `unet_baseline_20261130-130822`.** Lancé à 13 h 40 min 56 s en arrière-plan, terminé à 14 h 54 min 35 s. Il a remplacé la version #1 avant la lecture de tout score, pour une raison technique.
+
+### Exécution réelle du run officiel
+
+`run.json` confirme le commit 2639270, la graine 0 et l'absence de reprise ; `config.yaml` correspond à `configs/unet_baseline.yaml`. Runtime : Tesla T4 (15 360 Mio), Python 3.13.16, torch 2.11.0+cu130. `capture_environment --record-only` relève 48 paquets différents du verrou.
+
+| Étape | Durée | Résultat |
+|---|---|---|
+| build_manifest | 322,3 s | 3567 lignes, 1 exclusion d'acquisition (calcification `P_01563 RIGHT MLO`) |
+| audit | 880,1 s | 78 exclusions, 1618 retenues |
+| make_splits | 1,7 s | train 525 / val 132 / test 196 patientes |
+| extract_patches | 241,7 s | 2418 imagettes : train 983 lésion + 910 fond, val 270 + 255 ; 1 fond introuvable |
+| overfit | 191,4 s | Dice 0,9973 ≥ 0,95 |
+| train | 2754,8 s | 36 époques sur 60, `early_stopping`, `best_epoch` 23 (la 24e), environ 76,5 s par époque |
+| predict | 24,1 s | `val_summary.json` et 8 superpositions écrits |
+
+VRAM relevée une fois pendant l'entraînement : 6859 Mio (mesure ponctuelle, pas le pic). Le learning rate valait 68 % de sa valeur initiale à la meilleure époque et 37 % à la dernière.
+
+### Contrôles
+
+- **Archives :** zip sans erreur CRC. Les fichiers du run communs au zip et au tar sont identiques ; seul `checkpoint_last.pt` manque dans le zip (limite de 200 Mo). SHA-256 locaux, non comparés à Kaggle : `smoke_run.zip` `5c75e817…`, tar `f0b251b1…`.
+- **Données :** `split_v1.json` identique à celui de la fumée (manifeste SHA-256 `12ad616f…`). Aucune patiente partagée entre partitions, aucune imagette de test. Index des imagettes : SHA-256 `64330444…`.
+- **Reconstruction locale :** 2418 imagettes recréées depuis les données brutes ; le nombre de pixels de lésion de chaque masque correspond à l'index.
+- **Inférence locale :** avec les mêmes poids (torch 2.5.1+cu121, MX350), les 525 Dice sont identiques à ceux de Kaggle à 0,0001 près.
+- **Tests synthétiques :** 22 tests de `classical_baselines` passés ce jour. Les 143 tests du dépôt n'ont pas été relancés (dernière preuve : 2026-11-02).
+
+### Exclusions
+
+Les 78 exclusions ont le motif `dimension_mismatch` : 65 dans le train officiel (16 malignes, 49 bénignes) et 13 dans le test officiel (toutes bénignes). 39 patientes n'ont plus aucune masse : 34 du train officiel et 5 du test. La part maligne est de 20,5 % parmi les masses exclues, contre 47,5 % parmi les masses gardées : **les exclusions ne semblent pas réparties au hasard**, c'est une limite. Leur exclusion suit la décision du 2026-09-16 : le plan rapporte qu'étirer ces masques donnait une erreur médiane de 40 px, contre 7 px pour les lignes normales. Le script et les mesures correspondants n'ont pas été retrouvés dans le dépôt : ce chiffre n'a pas été revérifié. Aucune autre méthode de récupération n'a été testée lors de cette session. Seules les métadonnées du test ont été lues, aucune prédiction.
+
+### Résultats de validation
+
+132 patientes, 270 imagettes de lésion, 255 de fond. Intervalles à 95 % : 2000 tirages de patientes, graine 0, différences appariées.
+
+| Méthode | Dice lésion | IoU lésion | Fonds avec ≥ 1 pixel prédit | Surface de fond prédite (moyenne) |
+|---|---|---|---|---|
+| U-Net (seuil 0,5) | 0,838 [0,821 ; 0,853] | 0,737 | 27,5 % | 2,3 % |
+| Forêt B, avec distance au centre (seuil 0,20) | 0,793 [0,774 ; 0,812] | 0,675 | 97,6 % | 12,8 % |
+| Disque centré (rayon 135 px) | 0,748 [0,729 ; 0,768] | 0,612 | 100 % par construction | 21,9 % |
+| Forêt A, sans distance au centre (seuil 0,15) | 0,530 [0,507 ; 0,553] | 0,379 | 98,0 % | 19,6 % |
+
+Le rayon du disque et les seuils des forêts ont été choisis sur le train. Les hyperparamètres des forêts étaient fixés avant ce run. Au seuil de 0,5, leur Dice vaut 0,142 (A) et 0,645 (B).
+
+- **Différences de Dice :** U-Net − disque +0,090 [+0,065 ; +0,113] ; U-Net − forêt B +0,045 [+0,025 ; +0,065] ; forêt B − forêt A +0,263 [+0,249 ; +0,278].
+- **Erreurs du U-Net :** Dice médian 0,874 ; 24 lésions sous 0,70, dont 2 sans aucune prédiction (`P_00543 RIGHT CC`, maligne ; `P_00911 LEFT CC`, bénigne). Le cadre parasite vu sur la fumée a disparu. Sur 50 fonds, la prédiction dépasse 1 % de la surface.
+- **Sous-groupes, analyses descriptives non prévues au protocole :** U-Net − forêt B vaut +0,130 [+0,092 ; +0,167] sur le quart des plus petites lésions et −0,019 [−0,060 ; +0,015] sur le quart des plus grandes. Dice du U-Net : 0,854 (malignes) et 0,824 (bénignes), différence non testée.
+
+### Analyses exploratoires
+
+**Décentrage.** Les fenêtres des lésions de validation sont décalées d'une fraction de leur côté, dans une direction aléatoire fixe, identique pour les quatre méthodes.
+
+| Dice lésion (270 imagettes) | 0 % | 10 % | 20 % |
+|---|---|---|---|
+| U-Net | 0,838 | 0,775 | 0,575 |
+| Forêt B | 0,793 | 0,737 | 0,592 |
+| Disque | 0,748 | 0,672 | 0,486 |
+| Forêt A | 0,530 | 0,533 | 0,537 |
+
+À 20 %, U-Net − forêt B vaut −0,017 [−0,048 ; +0,010], donc **l'avance du U-Net sur la forêt B n'est plus établie**. U-Net − disque vaut +0,089 [+0,057 ; +0,120]. Le U-Net utilise donc l'image, mais dépend fortement du centrage. À 20 %, 51 lésions sont visibles à moins de 99 %, et l'entraînement ne décale les images que de 5 % au plus.
+
+**Perte.** Comparaison en validation des deux checkpoints conservés, indices 23 et 35 (24e et 36e époques) : la perte totale passe de 0,346 à 0,209, mais la perte sur les lésions **augmente** de 0,177 à 0,307 et le Dice lésion baisse de 0,838 à 0,777. Entre ces deux époques, toute la baisse vient des fonds (0,526 → 0,107), surtout de leur terme Dice (0,997 → 0,176) ; leur taux de faux positifs passe de 27,5 % à 14,9 %. Sur un masque vide, ce terme ne baisse nettement que si la somme des probabilités devient très faible. `val_loss` seule ne convient donc pas pour choisir l'époque : elle aurait retenu l'indice 33 (Dice lésion 0,789).
+
+**Choix de l'époque.** Entre les indices 10 et 28, l'écart-type du Dice lésion est de 0,030. Les indices 23 (0,838) et 27 (0,836) sont presque à égalité. L'indice 28 atteint 0,826 avec 12,5 % de faux positifs, mais son checkpoint n'a pas été conservé. La référence reste l'indice 23, choisi par la règle fixée avant le run.
+
+### Portée et limites
+
+- **Résultat établi, dans ce cadre :** sur ces imagettes centrées de validation et pour cette graine, le Dice lésion du U-Net dépasse celui du disque et des deux forêts.
+- **Non démontré :** la détection sur mammographie entière, la stabilité entre graines, la reproductibilité d'un entraînement complet et l'effet propre d'un hyperparamètre.
+- Le score du U-Net est un peu optimiste : sa meilleure époque a été choisie sur les patientes qui servent à l'évaluer. Le bootstrap ne corrige pas ce biais.
+- En validation, 74 lésions sont réduites et 25 ont des bords noirs ajoutés, contre aucun fond : ces indices peuvent aider à distinguer lésions et fonds.
+- **Réglages de comparaison :** trois réglages avaient été proposés avant la lecture des scores (`encoder_weights: null`, `bce_weight: 0.8`, `learning_rate: 1.0e-4`), mais **l'équipe ne les avait pas validés**. La condition du protocole n'est donc pas remplie. Sauf trace antérieure d'une décision, les réglages choisis désormais seront présentés comme exploratoires. Le test reste scellé.
+- Les choix des forêts (seuils compris) sont absents du protocole et restent à relire par l'équipe. Le code des références et des analyses n'est pas versionné.
+- La sortie du run du 2026-11-25 n'est **toujours pas vérifiée**.
+
+Prochaine action : l'équipe relit ces résultats, puis décide de versionner ou non `classical_baselines`. Priorités proposées, à tester une par une : (1) calculer le terme Dice sur les seules imagettes de lésion ; (2) décentrer les lésions en train et en validation, dans un jeu d'imagettes v2 avec son propre disque ; (3) ajouter des fonds difficiles issus du train ; (4) fixer avant les runs une règle de choix de l'époque qui tienne compte des faux positifs, et prévoir trois graines ; (5) examiner les 78 exclusions.

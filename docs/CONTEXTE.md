@@ -1,6 +1,6 @@
 # Contexte complet du projet — à lire en premier par une nouvelle session
 
-> Mis à jour le 2026-11-25, branche `kaggle-long-run` @ `c625b2e`.
+> Mis à jour le 2026-12-01, branche `kaggle-long-run` @ `2639270`, avec des changements de documentation non commités (§14).
 > Ce fichier rassemble le contexte. Il **ne remplace pas** les sources qui font autorité :
 > l'avancement daté et ses preuves sont dans
 > [`docs/superpowers/plans/2026-09-16-kaggle-smoke-pipeline.progress.md`](superpowers/plans/2026-09-16-kaggle-smoke-pipeline.progress.md),
@@ -21,7 +21,7 @@
 | **Modèle actuel** | U-Net (`segmentation-models-pytorch`), encodeur ResNet-34 pré-entraîné ImageNet, entrée en niveaux de gris, sur imagettes de 512 px. |
 | **Comparaison prévue** | nnU-Net sur **les mêmes imagettes** (décision du 2026-09-20). Spécifié (tâches 10–12 du plan), **non codé**. U-Net++ et DeepLabV3+ disponibles sans code. |
 | **Matériel** | Poste local : GeForce MX350 2 Go, ~15 Go libres → développement et tests seulement. Entraînement sur **Kaggle** (GPU T4 16 Go, sessions de 12 h, environ 30 h de GPU par semaine). |
-| **État au 2026-11-25** | Toute la chaîne fonctionne, en local et sur Kaggle (run de fumée réussi le 2026-11-24). Un nouveau run a été lancé le 2026-11-25, sortie pas encore vérifiée. **Aucun entraînement de référence n'a encore tourné** : il n'existe aucun résultat de segmentation interprétable. |
+| **État au 2026-12-01** | Le **premier entraînement de référence** a tourné sur Kaggle le 2026-11-30, sur toutes les patientes et avec une seule graine. Il a été comparé sur la validation à un disque centré et à deux forêts aléatoires (§11). Aucun réglage n'a encore été comparé, et le test reste scellé. La sortie du run lancé le 2026-11-25 n'est toujours pas vérifiée. |
 
 Décision de cadrage (2026-11-24) : **ne pas basculer vers une classification seule**. La difficulté matérielle venait de nnU-Net, pas de la segmentation. Le U-Net déjà construit reste le cœur ; nnU-Net devient optionnel ; une classification sur les mêmes imagettes reste une extension possible (`PLAN.md`, « Extensions »).
 
@@ -49,7 +49,7 @@ Décision de cadrage (2026-11-24) : **ne pas basculer vers une classification se
 | Images de masse portant au moins deux lésions | 71 |
 | Patientes avec masses : entraînement / validation / test | **525 / 132 / 196** |
 
-Les chiffres du manifeste, de l'audit et des partitions sont **identiques** entre le run local (2026-09-20, Windows, Python 3.12, CUDA 12.1) et le run Kaggle (2026-11-24, Linux, Python 3.13, CUDA 13).
+Les chiffres du manifeste, de l'audit et des partitions sont **identiques** entre le run local (2026-09-20, Windows, Python 3.12, CUDA 12.1) et les deux runs Kaggle (2026-11-24 et 2026-11-30, Linux, Python 3.13, CUDA 13). Entre ces deux runs Kaggle, l'empreinte du manifeste et `split_v1.json` sont aussi identiques.
 
 ---
 
@@ -131,7 +131,9 @@ Résultat sur les masses : **78 exclusions, toutes `dimension_mismatch`**. Déci
 
 - Encodeur `resnet34`, poids **ImageNet** (`encoder_weights: imagenet`). La bibliothèque adapte la première convolution à une entrée à 1 canal. 46 couches BatchNorm.
 - Sortie : 1 carte de logits ; probabilité = sigmoïde ; masque = probabilité ≥ seuil τ = 0,5.
-- **Poids entraînés disponibles** : uniquement ceux du run de fumée (2 époques sur 30 patientes, dans `MLB/smoke_run/…/checkpoint_best.pt`). Ils servent de preuve de fonctionnement, pas de modèle.
+- **Poids entraînés disponibles**, hors dépôt :
+  - **référence** : run `unet_baseline_20261130-130822`, dans `MLB/full_run/smoke_run.zip` (meilleure époque) et `MLB/full_run/sauvegarde_14h06UTC_36epoques.tar` (meilleure et dernière époques) ;
+  - run de fumée : 2 époques sur 30 patientes, dans `MLB/smoke_run/…/checkpoint_best.pt`. Ils servent de preuve de fonctionnement, pas de modèle.
 
 ---
 
@@ -193,8 +195,9 @@ Paramètres des données : imagettes de 512 px, marge de 0,15, 1 imagette de fon
   - `predictions/<partition>_metrics.csv` : par imagette `patch_id, patient_id, kind, lesion_pixels, dice, iou, predicted_pixels` ;
   - `<partition>_summary.json` : `n_patches`, `mean_dice_lesion`, `mean_iou_lesion`, `background_false_positive_rate` (part des imagettes de fond où au moins un pixel est prédit) ;
   - jusqu'à 8 superpositions `figures/<patch_id>.png` : image / vérité terrain en vert / prédiction en rouge.
-- **Exigés par le protocole mais pas encore implémentés** : HD95, distance moyenne symétrique, sensibilité par lésion, faux positifs par image, FROC, intervalles de confiance par rééchantillonnage des patientes, analyses par densité / taille / pathologie / vue, inférence sur image entière.
-- **Référence « disque centré » (proposée, non calculée)** : prédire pour chaque imagette de lésion le même disque au centre, de rayon choisi sur l'entraînement, sans regarder l'image. Elle mesure la part du Dice due au centrage des imagettes. Le chiffre à défendre est l'écart entre le U-Net et ce disque, pas le Dice brut. Le calcul demande les masques des imagettes, absents de `smoke_run`.
+- **Exigés par le protocole mais pas encore implémentés** : HD95, distance moyenne symétrique, sensibilité par lésion, faux positifs par image, FROC, inférence sur image entière.
+- **Implémentés hors dépôt, non versionnés** : le bootstrap des patientes avec différences appariées (`MLB/classical_baselines/`) et des analyses descriptives par densité, taille, pathologie et vue (`MLB/full_run/analyse/scripts/`). Elles portent sur la validation et ne remplacent pas l'évaluation finale.
+- **Référence « disque centré » (calculée le 2026-11-30, code hors dépôt)** : prédire pour chaque imagette de lésion le même disque au centre, de rayon choisi sur l'entraînement, sans regarder l'image. Elle mesure la part du Dice due au centrage des imagettes. Le chiffre à défendre est l'écart entre le U-Net et ce disque, pas le Dice brut (§11). Les archives de run ne contiennent pas les masques : `MLB/classical_baselines/rebuild_patches.py` les recrée à partir de `index.csv` et des données brutes.
 - Limite à toujours énoncer : un score sur imagettes centrées sur la vraie lésion **n'est pas une détection** sur mammographie entière.
 
 ---
@@ -233,7 +236,7 @@ RAW = "/kaggle/input/datasets/awsaf49/cbis-ddsm-breast-cancer-image-dataset"
 !python scripts/kaggle_smoke.py --raw-dir {RAW} --work-dir /kaggle/working/smoke --limit-patients 30
 ```
 
-Référence complète, à lancer en **Save Version → Save & Run All** pour survivre à l'inactivité :
+Référence complète. **Save Version → Save & Run All** évite de garder l'éditeur ouvert, mais le 2026-11-30, une version en T4 x2 est restée en file d'attente plus d'une heure sans démarrer. Le run de référence a donc été lancé en session interactive, en arrière-plan, avec un suivi et des sauvegardes réguliers. Une session interactive peut s'arrêter en cas d'inactivité : une première tentative a été perdue ce jour-là, sans cause établie (voir le journal).
 
 ```python
 !python scripts/kaggle_smoke.py --raw-dir {RAW} --work-dir /kaggle/working/baseline --all-patients --train-config configs/unet_baseline.yaml
@@ -242,7 +245,7 @@ Référence complète, à lancer en **Save Version → Save & Run All** pour sur
 - **Ne jamais faire `pip install -e .`** sur Kaggle : cela remplacerait le torch GPU de l'image.
 - Écart d'environnement assumé (Python 3.13, torch 2.11+cu130 sur Kaggle) : enregistré par `capture_environment --record-only`, non bloquant.
 - `/kaggle/working` n'est pas persistant : récupérer `smoke_run.zip`, ou réutiliser la sortie du notebook comme input d'une session suivante pour une reprise (`--skip-audit-if-present --resume-run <dossier du run>`).
-- Durées mesurées : manifeste 5 min 49, audit 15 min 12 (ces deux étapes lisent toutes les masses), extraction de 30 patientes 26 s, environ 10 s par époque sur 124 imagettes. La durée d'une époque sur toutes les patientes n'est pas mesurée.
+- Durées du run de référence (2026-11-30, toutes les patientes, Tesla T4) : manifeste 5 min 22, audit 14 min 40, extraction 4 min 02, gate 3 min 11, entraînement 45 min 55 (36 époques, environ 76,5 s chacune), prédiction 24 s. Total : environ 1 h 14. VRAM relevée une fois pendant l'entraînement : 6859 Mio (pas le pic).
 
 ---
 
@@ -252,14 +255,22 @@ Référence complète, à lancer en **Save Version → Save & Run All** pour sur
 |---|---|---|---|
 | Fumée locale | 2026-09-20 | Chaîne complète en local | gate 0,9934 ; 1 époque ; `mean_dice_lesion` 0,227 sur 28 imagettes de validation |
 | Fumée Kaggle (30 patientes / partition) | 2026-11-24 | Chaîne complète sur GPU T4, données identiques au local | 8/8 étapes ok en 25 min ; gate **0,9975** ; 2 époques ; `val_dice` 0,3495 ; `mean_dice_lesion` **0,673**, `mean_iou_lesion` 0,527 sur 66 imagettes de lésion ; `background_false_positive_rate` **1,0** sur 61 imagettes de fond |
+| **Référence Kaggle (toutes les patientes)** | 2026-11-30 | Premier entraînement de référence, comparé à des références simples sur la validation (132 patientes, 270 lésions, 255 fonds) | 8/8 étapes ok ; gate 0,9973 ; arrêt anticipé après 36 époques sur 60, meilleure époque d'indice 23 (la 24e) ; `mean_dice_lesion` **0,838** [0,821 ; 0,853], `mean_iou_lesion` 0,737 ; `background_false_positive_rate` 0,275 |
 
-Interprétation du run Kaggle, consignée dans le journal :
+Comparaison de la référence du 2026-11-30 (Dice lésion de validation, intervalles à 95 % par bootstrap des patientes) :
+- **disque centré** (rayon de 135 px choisi sur le train) : 0,748 ; U-Net − disque : **+0,090** [+0,065 ; +0,113] ;
+- **forêt B**, avec la distance au centre : 0,793 ; U-Net − forêt B : +0,045 [+0,025 ; +0,065] ;
+- **forêt A**, sans cette distance : 0,530 ;
+- **décentrage de 20 % (exploratoire)** : le U-Net passe de 0,838 à 0,575 et son avance sur la forêt B n'est plus établie (−0,017 [−0,048 ; +0,010]). Il utilise l'image, mais dépend fortement du centrage ;
+- **limites** : une seule graine, meilleure époque choisie sur la validation et imagettes centrées. Ces scores ne mesurent pas la détection sur mammographie entière. Détails, contrôles et autres limites dans le journal (session du 2026-11-30).
+
+Interprétation du run de fumée Kaggle, consignée dans le journal :
 - l'alignement image/masque est vérifié par les superpositions ;
 - le **0,673 n'est pas un résultat de segmentation** : le modèle prédit une ellipse centrale et un cadre parasite le long des bords ;
 - prédire toute l'imagette donnerait déjà un Dice de 0,30 ;
 - le modèle prédit des pixels sur toutes les imagettes de fond.
 
-Le run est conservé hors dépôt dans `MLB/smoke_run/` et `MLB/smoke_run.zip`.
+Le run de fumée est conservé hors dépôt dans `MLB/smoke_run/` et `MLB/smoke_run.zip`. Les archives, scores, figures et scripts d'analyse du run de référence sont dans `MLB/full_run/`, et le code du disque et des forêts dans `MLB/classical_baselines/`.
 
 ---
 
@@ -276,31 +287,34 @@ Le run est conservé hors dépôt dans `MLB/smoke_run/` et `MLB/smoke_run.zip`.
 | Schémas | [`schemas/*.svg`](../schemas/) : carte du projet (EN/FR), plan de cours, partitions, plan des modèles, plan d'exécution, plan de code | |
 | Diaporama pédagogique « Un ours dans la neige » | `MLB/Un ours dans la neige.pdf` (hors dépôt), 31 diapositives | Charte visuelle de référence : marine, crème, serif, terracotta |
 | Diaporama « Le run de fumée sur Kaggle » (15 diapositives) | Artifact privé `https://claude.ai/artifact/HvoFPJwk16qmcHfdReN9zr` (exportable en PPTX/PDF) | Publié |
-| Diaporama « Les réglages du modèle » (21 diapositives) | [`reports/hyperparametres_modele.pdf`](../reports/hyperparametres_modele.pdf) + source `.html` | Non commité |
-| PowerPoint « Six fichiers clés du pipeline » (28 diapositives, notes d'orateur) | [`reports/fichiers_cles_pipeline.pptx`](../reports/fichiers_cles_pipeline.pptx) : `audit.py`, `patches.py`, `transforms.py`, `losses.py`, `unet_baseline.yaml`, `trainer.py` | Non commité |
+| Diaporama « Les réglages du modèle » (21 diapositives) | [`reports/hyperparametres_modele.pdf`](../reports/hyperparametres_modele.pdf) + source `.html` | Commité |
+| PowerPoint « Six fichiers clés du pipeline » (28 diapositives, notes d'orateur) | [`reports/fichiers_cles_pipeline.pptx`](../reports/fichiers_cles_pipeline.pptx) : `audit.py`, `patches.py`, `transforms.py`, `losses.py`, `unet_baseline.yaml`, `trainer.py` | Commité |
+| Diaporama de l'oral (16 diapositives et 1 annexe, notes d'orateur, résultats du 2026-11-30) | Artifact privé ; copie des fichiers dans `MLB/full_run/analyse/diaporama_brouillon/` (hors dépôt) | À relire et à répéter |
 | Notebook pour l'évaluation | — | **À faire** : notebook 01 d'entraînement Kaggle et notebook 02 de résultats, qui lit les artefacts et appelle le package |
 
 ---
 
 ## 13. Ce qui reste à faire, par priorité pour l'oral
 
-Feuille de route décidée le 2026-11-25 (`PLAN.md`, étapes 3 et 4) :
+**À décider par l'équipe (2026-11-30) :** les scores de la référence ont été lus avant la validation des trois réglages. Sauf trace antérieure d'une décision, les réglages choisis ensuite seront **exploratoires**. Les priorités proposées sont de corriger le terme Dice sur les fonds, puis de décentrer les imagettes de train et de validation. La liste complète est dans le journal.
 
-1. **Vérifier la sortie du run lancé le 2026-11-25** : `smoke_report.json`, `val_summary.json`, superpositions. La consigner dans le journal.
-2. **Lancer 3 runs avec des hyperparamètres différents.** Chaque run change un seul facteur par rapport à `unet_baseline.yaml`, dans son propre YAML avec son `run_name`. Tous gardent les mêmes partitions, imagettes et graine (`--skip-audit-if-present` sur le même `--work-dir`). Candidats, à choisir avant de lancer :
+Feuille de route décidée le 2026-11-25 (`PLAN.md`, étapes 3 et 4), avec son état :
+
+1. **Vérifier la sortie du run lancé le 2026-11-25** : `smoke_report.json`, `val_summary.json`, superpositions. La consigner dans le journal. *Toujours à faire ; ce run est distinct de la référence du 2026-11-30.*
+2. **Lancer 3 runs avec des hyperparamètres différents.** Chaque run change un seul facteur par rapport à `unet_baseline.yaml`, dans son propre YAML avec son `run_name`. Tous gardent les mêmes partitions, imagettes et graine (`--skip-audit-if-present` sur le même `--work-dir`). Candidats envisagés, aucun n'est validé :
    - taux d'apprentissage 10⁻⁴ / 3·10⁻⁴ / 10⁻³ ;
    - `bce_weight` ;
    - architecture (U-Net++ ou DeepLabV3+).
-   Budget : environ 24 h de GPU sur 30 h par semaine.
+   Budget estimé d'après la référence, pour un U-Net identique en réutilisant les imagettes : environ 50 min par run pour 36 époques, et 1 h 20 pour 60. Les trois runs prendraient donc environ 2 h 30 à 4 h de GPU ; une autre architecture peut être plus lente.
 3. **Statistiques de comparaison**, selon `docs/PROTOCOLE.md`, « Comparaison de réglages » :
    - `mean_dice_lesion` avec un intervalle par bootstrap des patientes ;
    - différences appariées entre runs ;
    - taux de faux positifs sur le fond ;
    - référence disque centré dans le même tableau.
-   Le bootstrap et le disque centré sont **à coder**.
+   Le bootstrap et le disque centré sont **codés et utilisés pour la référence, mais hors dépôt** : il reste à les relire et à décider de les versionner. Aucun run de réglage n'est encore comparé.
 4. **Conclure sur le modèle**, sur la validation seulement. Limites à énoncer : une graine par réglage, imagettes centrées, pas de détection sur image entière.
 5. Ensuite : métriques manquantes du protocole (HD95, sensibilité par lésion, faux positifs par image), graines supplémentaires pour le réglage retenu, puis évaluation **unique** sur le test, réglages figés.
-6. Notebooks de l'évaluation, puis un seul diaporama de 15 minutes (12 à 15 diapositives). Il montre les courbes d'apprentissage, la comparaison avec ses intervalles et des exemples d'échec. Le préparer avec une répétition chronométrée à trois.
+6. Notebooks de l'évaluation : à faire si l'exigence est confirmée. Le diaporama de l'oral est prêt (§12) ; il ne contient pas de courbes d'apprentissage. Il reste à le relire et à faire une répétition chronométrée à trois.
 
 Petites dettes connues :
 - assertion tautologique `tests/test_predict.py:360` ;
@@ -315,9 +329,9 @@ Petites dettes connues :
 - Dépôt : `https://github.com/vivirtuose/Breast-Cancer-Project-M2.git`.
 - Branches :
   - `main` @ `25cd979` ;
-  - `kaggle-long-run` @ `c625b2e`, poussée, contient checkpoints, reprise et config de référence, **non fusionnée dans `main`** ;
+  - `kaggle-long-run` @ `2639270`, poussée, contient checkpoints, reprise et config de référence, **non fusionnée dans `main`** ;
   - anciennes : `s0-s1-environment-manifest`, `s2-s6-kaggle-smoke`.
-- Non commités au 2026-11-25 : README, `PLAN.md`, `docs/PROTOCOLE.md`, `docs/KAGGLE.md`, le journal d'avancement, ce fichier, `reports/hyperparametres_modele.{pdf,html}`, `reports/fichiers_cles_pipeline.pptx`, `schemas/organigramme_fichiers_pipeline_fr.svg`, `AGENTS.md` (non suivi).
+- Non commités au 2026-12-01 : README, `PLAN.md`, le journal d'avancement et ce fichier.
 - Sur ce poste, `.git` appartient à un autre utilisateur Windows : utiliser `git -c safe.directory='*' …`.
 - Code, commentaires et messages de commit en anglais ; documents du projet en français.
 - **Aucune marque de Claude dans les commits ni les PR** : pas de `Co-Authored-By: Claude…`, même si un ancien plan le demande.

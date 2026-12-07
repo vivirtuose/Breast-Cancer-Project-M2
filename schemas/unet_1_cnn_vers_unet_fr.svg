@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1130" viewBox="0 0 1400 1130" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a1c2230" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2230"/></marker><marker id="a4d5566" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4d5566"/></marker><marker id="a4a7ebb" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4a7ebb"/></marker><marker id="ae0823d" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e0823d"/></marker><marker id="a8b5fbf" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b5fbf"/></marker><marker id="a4f9d69" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4f9d69"/></marker><marker id="ac8324a" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c8324a"/></marker><marker id="a6b7280" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7280"/></marker></defs>
+<rect x="0" y="0" width="1400" height="1130" rx="0" fill="#f7f8fa"/>
+<text x="36" y="46" font-size="27" fill="#1c2230" text-anchor="start" font-weight="700">1 · Du CNN classique au U-Net</text>
+<text x="36" y="74" font-size="15.5" fill="#4d5566" text-anchor="start" font-weight="400">Hauteur d&#x27;un bloc = résolution spatiale ; épaisseur = nombre de canaux (échelles compressées, non proportionnelles). Canaux illustratifs du U-Net classique.</text>
+<rect x="30" y="98" width="1340" height="300" rx="8" fill="#fff" stroke="#d5d9e2" stroke-width="1.2"/>
+<text x="52" y="130" font-size="19" fill="#1c2230" text-anchor="start" font-weight="700">CNN de classification : « y a-t-il une masse ? »</text>
+<rect x="70" y="201.0" width="5" height="58" fill="#aab2c0" stroke="#5e626a" stroke-width="1"/>
+<path d="M70,201.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#d0d5dc" stroke="#5e626a" stroke-width="1"/>
+<path d="M75,201.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#8b929d" stroke="#5e626a" stroke-width="1"/>
+<text x="78" y="284" font-size="14" fill="#4d5566" text-anchor="middle" font-weight="400">image</text>
+<text x="78" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">512², 1 canal</text>
+<line x1="96.24000000000001" y1="230" x2="155" y2="230" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="160" y="201.0" width="22" height="58" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M160,201.0 l16.240000000000002,-16.240000000000002 h22 l-16.240000000000002,16.240000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M182,201.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="171.0" y="284" font-size="14" fill="#1c2230" text-anchor="middle" font-weight="700">512²</text>
+<text x="171.0" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">64 canaux</text>
+<line x1="203.24" y1="230" x2="255.24" y2="230" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="260.24" y="205.0" width="30" height="50" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M260.24,205.0 l14.000000000000002,-14.000000000000002 h30 l-14.000000000000002,14.000000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M290.24,205.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="275.24" y="284" font-size="14" fill="#1c2230" text-anchor="middle" font-weight="700">256²</text>
+<text x="275.24" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">128 canaux</text>
+<line x1="309.24" y1="230" x2="361.24" y2="230" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="366.24" y="209.0" width="40" height="42" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M366.24,209.0 l11.760000000000002,-11.760000000000002 h40 l-11.760000000000002,11.760000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M406.24,209.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="386.24" y="284" font-size="14" fill="#1c2230" text-anchor="middle" font-weight="700">128²</text>
+<text x="386.24" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">256 canaux</text>
+<line x1="423.0" y1="230" x2="475.0" y2="230" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="480.0" y="212.5" width="54" height="35" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M480.0,212.5 l9.8,-9.8 h54 l-9.8,9.8 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M534.0,212.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="507.0" y="284" font-size="14" fill="#1c2230" text-anchor="middle" font-weight="700">64²</text>
+<text x="507.0" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">512 canaux</text>
+<line x1="548.8" y1="230" x2="600.8" y2="230" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="605.8" y="216.0" width="68" height="28" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M605.8,216.0 l7.840000000000001,-7.840000000000001 h68 l-7.840000000000001,7.840000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M673.8,216.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="639.8" y="284" font-size="14" fill="#1c2230" text-anchor="middle" font-weight="700">32²</text>
+<text x="639.8" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">1024 canaux</text>
+<line x1="686.64" y1="230" x2="753.64" y2="230" stroke="#c8324a" stroke-width="1.8" marker-end="url(#ac8324a)"/>
+<rect x="757.64" y="178" width="12" height="104" rx="2" fill="#e6a3ae" stroke="#c8324a" stroke-width="1.2"/>
+<text x="763.64" y="302" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">vecteur</text>
+<line x1="775.64" y1="230" x2="831.64" y2="230" stroke="#c8324a" stroke-width="1.8" marker-end="url(#ac8324a)"/>
+<rect x="835.64" y="206" width="150" height="48" rx="8" fill="#fff" stroke="#c8324a" stroke-width="1.2"/>
+<text x="910.64" y="235" font-size="16" fill="#c8324a" text-anchor="middle" font-weight="700">score : 0,93</text>
+<text x="910.64" y="276" font-size="13" fill="#4d5566" text-anchor="middle" font-weight="400">un nombre par image (exemple)</text>
+<text x="52" y="352" font-size="15.5" fill="#1c2230" text-anchor="start" font-weight="400">Chaque étage : convolutions, puis résolution divisée par 2. On apprend de mieux en mieux QUOI, on perd peu à peu OÙ.</text>
+<text x="52" y="377" font-size="15.5" fill="#c8324a" text-anchor="start" font-weight="400">La moyenne globale qui produit le vecteur efface la position restante : impossible de dessiner un contour.</text>
+<rect x="30" y="416" width="1340" height="684" rx="8" fill="#fff" stroke="#d5d9e2" stroke-width="1.2"/>
+<text x="52" y="448" font-size="19" fill="#1c2230" text-anchor="start" font-weight="700">U-Net : « quels pixels appartiennent à la masse ? »</text>
+<text x="52" y="473" font-size="15.5" fill="#4d5566" text-anchor="start" font-weight="400">On garde la descente du CNN, on remplace le vecteur par une remontée, et on relie les deux côtés à chaque résolution.</text>
+<line x1="130" y1="545" x2="1010" y2="545" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="52" y="550" font-size="14.5" fill="#4d5566" text-anchor="start" font-weight="700">512 × 512</text>
+<line x1="130" y1="649" x2="1010" y2="649" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="52" y="654" font-size="14.5" fill="#4d5566" text-anchor="start" font-weight="700">256 × 256</text>
+<line x1="130" y1="753" x2="1010" y2="753" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="52" y="758" font-size="14.5" fill="#4d5566" text-anchor="start" font-weight="700">128 × 128</text>
+<line x1="130" y1="857" x2="1010" y2="857" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="52" y="862" font-size="14.5" fill="#4d5566" text-anchor="start" font-weight="700">64 × 64</text>
+<line x1="130" y1="961" x2="1010" y2="961" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="52" y="966" font-size="14.5" fill="#4d5566" text-anchor="start" font-weight="700">32 × 32</text>
+<rect x="172" y="516.0" width="5" height="58" fill="#aab2c0" stroke="#5e626a" stroke-width="1"/>
+<path d="M172,516.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#d0d5dc" stroke="#5e626a" stroke-width="1"/>
+<path d="M177,516.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#8b929d" stroke="#5e626a" stroke-width="1"/>
+<line x1="196" y1="545" x2="291" y2="545" stroke="#4a7ebb" stroke-width="1.8" marker-end="url(#a4a7ebb)"/>
+<rect x="296" y="516.0" width="22" height="58" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M296,516.0 l16.240000000000002,-16.240000000000002 h22 l-16.240000000000002,16.240000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M318,516.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="284" y="537" font-size="14" fill="#4a7ebb" text-anchor="end" font-weight="700">64</text>
+<rect x="354" y="624.0" width="30" height="50" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M354,624.0 l14.000000000000002,-14.000000000000002 h30 l-14.000000000000002,14.000000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M384,624.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="342" y="654" font-size="14" fill="#4a7ebb" text-anchor="end" font-weight="700">128</text>
+<line x1="311.0" y1="578.0" x2="371.0" y2="605.0" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="412" y="732.0" width="40" height="42" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M412,732.0 l11.760000000000002,-11.760000000000002 h40 l-11.760000000000002,11.760000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M452,732.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="400" y="758" font-size="14" fill="#4a7ebb" text-anchor="end" font-weight="700">256</text>
+<line x1="373.0" y1="678.0" x2="434.0" y2="715.24" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="470" y="839.5" width="54" height="35" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M470,839.5 l9.8,-9.8 h54 l-9.8,9.8 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M524,839.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="458" y="862" font-size="14" fill="#4a7ebb" text-anchor="end" font-weight="700">512</text>
+<line x1="436.0" y1="778.0" x2="499.0" y2="824.7" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="528" y="947.0" width="68" height="28" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M528,947.0 l7.840000000000001,-7.840000000000001 h68 l-7.840000000000001,7.840000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M596,947.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="516" y="966" font-size="14" fill="#4a7ebb" text-anchor="end" font-weight="700">1024</text>
+<line x1="501.0" y1="878.5" x2="564.0" y2="934.16" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<line x1="539.8" y1="857" x2="615" y2="857" stroke="#6b7280" stroke-width="2.2" marker-end="url(#a6b7280)"/>
+<rect x="620" y="839.5" width="54" height="35" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M620,839.5 l9.8,-9.8 h54 l-9.8,9.8 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="674" y="839.5" width="54" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M674,839.5 l9.8,-9.8 h54 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M728,839.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<path d="M607.84,961 H701.0 V880.5" fill="none" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="753.8" y="839.5" width="54" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M753.8,839.5 l9.8,-9.8 h54 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M807.8,839.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="829.5999999999999" y="862" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">512 + 512 → 512</text>
+<line x1="469.76" y1="753" x2="659" y2="753" stroke="#6b7280" stroke-width="2.2" marker-end="url(#a6b7280)"/>
+<rect x="664" y="732.0" width="40" height="42" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M664,732.0 l11.760000000000002,-11.760000000000002 h40 l-11.760000000000002,11.760000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="704" y="732.0" width="40" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M704,732.0 l11.760000000000002,-11.760000000000002 h40 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M744,732.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="784.8" y1="825.7" x2="724.0" y2="780.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="771.76" y="732.0" width="40" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M771.76,732.0 l11.760000000000002,-11.760000000000002 h40 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M811.76,732.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="835.52" y="758" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">256 + 256 → 256</text>
+<line x1="404.0" y1="649" x2="703" y2="649" stroke="#6b7280" stroke-width="2.2" marker-end="url(#a6b7280)"/>
+<rect x="708" y="624.0" width="30" height="50" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M708,624.0 l14.000000000000002,-14.000000000000002 h30 l-14.000000000000002,14.000000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="738" y="624.0" width="30" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M738,624.0 l14.000000000000002,-14.000000000000002 h30 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M768,624.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="795.76" y1="716.24" x2="753.0" y2="680.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="798.0" y="624.0" width="30" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M798.0,624.0 l14.000000000000002,-14.000000000000002 h30 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M828.0,624.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="854.0" y="654" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">128 + 128 → 128</text>
+<line x1="340.24" y1="545" x2="747" y2="545" stroke="#6b7280" stroke-width="2.2" marker-end="url(#a6b7280)"/>
+<rect x="752" y="516.0" width="22" height="58" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M752,516.0 l16.240000000000002,-16.240000000000002 h22 l-16.240000000000002,16.240000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="774" y="516.0" width="22" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M774,516.0 l16.240000000000002,-16.240000000000002 h22 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M796,516.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="817.0" y1="606.0" x2="785.0" y2="580.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="828.24" y="516.0" width="22" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M828.24,516.0 l16.240000000000002,-16.240000000000002 h22 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M850.24,516.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="878.48" y="550" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">64 + 64 → 64</text>
+<line x1="968" y1="545" x2="1002" y2="545" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="1007" y="516.0" width="5" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M1007,516.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M1012,516.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="1016" y="599" font-size="14" fill="#4f9d69" text-anchor="middle" font-weight="700">masque</text>
+<text x="530" y="533" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700">connexion latérale (skip)</text>
+<rect x="1060" y="500" width="290" height="572" rx="8" fill="#f3f6fb" stroke="#d5d9e2" stroke-width="1.2"/>
+<text x="1078" y="530.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">À lire ainsi</text>
+<text x="1078" y="551.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1078" y="573.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Descente (encodeur)</text>
+<text x="1078" y="594.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Le CNN du haut, inchangé.</text>
+<text x="1078" y="616.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Il apprend QUOI.</text>
+<text x="1078" y="638.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1078" y="659.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Remontée (décodeur)</text>
+<text x="1078" y="681.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Elle double la résolution à</text>
+<text x="1078" y="702.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">chaque étage, jusqu&#x27;au masque.</text>
+<text x="1078" y="724.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1078" y="746.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Bloc bicolore</text>
+<text x="1078" y="767.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Concaténation : la carte</text>
+<text x="1078" y="789.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">fine de l&#x27;encodeur (bleu) est</text>
+<text x="1078" y="810.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">collée à la carte remontée</text>
+<text x="1078" y="832.4000000000001" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">(vert). Elle redonne OÙ.</text>
+<text x="1078" y="854.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1078" y="875.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Sortie</text>
+<text x="1078" y="897.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Un logit par pixel, puis une</text>
+<text x="1078" y="918.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">probabilité : 512 × 512.</text>
+<text x="1078" y="940.4000000000001" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1078" y="962.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Pour les mammographies</text>
+<text x="1078" y="983.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Un spicule fait quelques</text>
+<text x="1078" y="1005.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">pixels : le skip lui permet</text>
+<text x="1078" y="1026.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">d&#x27;atteindre le masque.</text>
+</svg>

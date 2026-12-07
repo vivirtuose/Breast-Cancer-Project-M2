@@ -50,8 +50,9 @@ Un jalon n'est validé que si un partenaire peut recréer l'environnement depuis
 - [x] Exécuter les entraînements et les inférences sur Kaggle avec des chemins configurables et une capture de l’environnement du runtime. *(Run de fumée du 2026-11-24, 30 patientes par partition : 8/8 étapes, gate 0,9975 ; voir le journal.)*
 - [x] Vérifier qu’un petit lot peut être surappris pour détecter les erreurs du pipeline.
 - [ ] Vérifier la sortie du run lancé le 2026-11-25 (`smoke_report.json`, `val_summary.json`, superpositions) et la consigner dans le journal.
-- [ ] Entraîner une première référence avec BCE + Dice, configuration et graine enregistrées (`configs/unet_baseline.yaml`, toutes les patientes).
-- [ ] Calculer la référence « disque centré » sur les mêmes imagettes de validation, pour mesurer la part du Dice due au centrage des imagettes.
+- [x] Entraîner une première référence avec BCE + Dice, configuration et graine enregistrées (`configs/unet_baseline.yaml`, toutes les patientes). *(Run `unet_baseline_20261130-130822` : 36 époques, Dice lésion de validation 0,838 ; une seule graine, voir le journal.)*
+- [x] Calculer la référence « disque centré » sur les mêmes imagettes de validation, pour mesurer la part du Dice due au centrage des imagettes. *(Rayon 135 px, choisi sur le train : Dice 0,748 ; U-Net − disque +0,090 [+0,065 ; +0,113]. Code hors git, à versionner.)*
+- [ ] Répéter un entraînement complet pour vérifier sa reproductibilité. *(Seule l’inférence a été reproduite, sur une autre machine.)*
 - [x] Produire des superpositions image / référence / prédiction et un rapport de validation.
 
 **Critère de passage :** entraînement et inférence reproductibles, absence d’erreur d’alignement, résultat de référence mesuré.
@@ -59,6 +60,8 @@ Un jalon n'est validé que si un partenaire peut recréer l'environnement depuis
 ## 4 — Comparaisons contrôlées
 
 Feuille de route retenue le 2026-11-25, dans l’ordre :
+
+*État au 2026-11-30 : les scores de la référence ont été lus avant que l’équipe valide les trois réglages. Sauf trace antérieure d’une décision, les réglages choisis ensuite seront exploratoires. Priorités proposées, à décider par l’équipe : corriger le terme Dice sur les fonds, puis décentrer les imagettes de train et de validation ; voir le journal.*
 
 - [ ] Choisir et consigner les trois réglages comparés : un facteur changé à la fois par rapport à la référence, un YAML par réglage avec son propre `run_name`.
 - [ ] Lancer les trois runs sur les mêmes partitions, les mêmes imagettes et la même graine (`--skip-audit-if-present` sur le même `--work-dir`).

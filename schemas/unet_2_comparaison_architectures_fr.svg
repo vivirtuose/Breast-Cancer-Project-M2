@@ -1,0 +1,490 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2290" viewBox="0 0 1400 2290" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a1c2230" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#1c2230"/></marker><marker id="a4d5566" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4d5566"/></marker><marker id="a4a7ebb" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4a7ebb"/></marker><marker id="ae0823d" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#e0823d"/></marker><marker id="a8b5fbf" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#8b5fbf"/></marker><marker id="a4f9d69" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#4f9d69"/></marker><marker id="ac8324a" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c8324a"/></marker><marker id="a6b7280" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#6b7280"/></marker></defs>
+<rect x="0" y="0" width="1400" height="2290" rx="0" fill="#f7f8fa"/>
+<text x="36" y="46" font-size="27" fill="#1c2230" text-anchor="start" font-weight="700">2 · Les trois réseaux, sur la même règle de résolution</text>
+<text x="36" y="74" font-size="15.5" fill="#4d5566" text-anchor="start" font-weight="400">Même entrée : une imagette de 512 × 512. Chaque ligne pointillée = une résolution, dans le même ordre partout. Les nombres sont les canaux.</text>
+<rect x="40" y="96" width="16" height="16" rx="2" fill="#e0823d" stroke="#7b4822" stroke-width="1.2"/>
+<text x="63" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">convolution résiduelle</text>
+<rect x="235" y="96" width="16" height="16" rx="2" fill="#4a7ebb" stroke="#294567" stroke-width="1.2"/>
+<text x="258" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">convolution simple</text>
+<rect x="405" y="96" width="16" height="16" rx="2" fill="#8b5fbf" stroke="#4c3469" stroke-width="1.2"/>
+<text x="428" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">Transformer</text>
+<rect x="532" y="96" width="16" height="16" rx="2" fill="#4f9d69" stroke="#2b563a" stroke-width="1.2"/>
+<text x="555" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">décodeur</text>
+<line x1="650" y1="104" x2="690" y2="104" stroke="#6b7280" stroke-width="2.2" marker-end="url(#a6b7280)"/>
+<text x="698" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">skip concaténé</text>
+<line x1="830" y1="104" x2="870" y2="104" stroke="#c8324a" stroke-width="2.2" marker-end="url(#ac8324a)"/>
+<text x="878" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">skip U-Net v2 (SDI)</text>
+<circle cx="1046" cy="104" r="6" fill="#c8324a"/>
+<text x="1060" y="109" font-size="14" fill="#1c2230" text-anchor="start" font-weight="400">sortie supervisée</text>
+<rect x="30" y="130" width="1340" height="590" rx="8" fill="#fff" stroke="#d5d9e2" stroke-width="1.2"/>
+<rect x="30" y="130" width="9" height="590" rx="3" fill="#e0823d"/>
+<text x="56" y="164" font-size="20" fill="#1c2230" text-anchor="start" font-weight="700">A · U-Net + encodeur ResNet-34 (le modèle du projet)</text>
+<text x="1350" y="163" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">LIVRÉ · formes mesurées sur ton code</text>
+<line x1="128" y1="238" x2="1060" y2="238" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="243" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">512²</text>
+<line x1="128" y1="322" x2="1060" y2="322" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="327" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">256²</text>
+<line x1="128" y1="406" x2="1060" y2="406" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="411" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">128²</text>
+<line x1="128" y1="490" x2="1060" y2="490" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="495" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">64²</text>
+<line x1="128" y1="574" x2="1060" y2="574" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="579" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">32²</text>
+<line x1="128" y1="658" x2="1060" y2="658" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="663" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">16²</text>
+<rect x="250" y="209.0" width="5" height="58" fill="#aab2c0" stroke="#5e626a" stroke-width="1"/>
+<path d="M250,209.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#d0d5dc" stroke="#5e626a" stroke-width="1"/>
+<path d="M255,209.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#8b929d" stroke="#5e626a" stroke-width="1"/>
+<text x="238" y="243" font-size="14.5" fill="#4d5566" text-anchor="end" font-weight="700">image : 1</text>
+<line x1="262" y1="272" x2="296" y2="278" stroke="#e0823d" stroke-width="2.2" marker-end="url(#ae0823d)"/>
+<rect x="286" y="297.0" width="22" height="50" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M286,297.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<path d="M308,297.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#b86b32" stroke="#7b4822" stroke-width="1"/>
+<text x="274" y="320" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">64</text>
+<text x="274" y="337" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">conv 7×7, pas 2</text>
+<rect x="338" y="385.0" width="22" height="42" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M338,385.0 l11.760000000000002,-11.760000000000002 h22 l-11.760000000000002,11.760000000000002 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<path d="M360,385.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#b86b32" stroke="#7b4822" stroke-width="1"/>
+<text x="326" y="404" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">64</text>
+<text x="326" y="421" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">max-pool + 3 blocs</text>
+<line x1="300.0" y1="350.0" x2="352.0" y2="369.24" stroke="#e0823d" stroke-width="2.2" marker-end="url(#ae0823d)"/>
+<rect x="390" y="472.5" width="30" height="35" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M390,472.5 l9.8,-9.8 h30 l-9.8,9.8 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<path d="M420,472.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#b86b32" stroke="#7b4822" stroke-width="1"/>
+<text x="378" y="488" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">128</text>
+<text x="378" y="505" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">4 blocs</text>
+<line x1="352.0" y1="430.0" x2="408.0" y2="458.7" stroke="#e0823d" stroke-width="2.2" marker-end="url(#ae0823d)"/>
+<rect x="442" y="560.0" width="40" height="28" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M442,560.0 l7.840000000000001,-7.840000000000001 h40 l-7.840000000000001,7.840000000000001 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<path d="M482,560.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#b86b32" stroke="#7b4822" stroke-width="1"/>
+<text x="430" y="572" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">256</text>
+<text x="430" y="589" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">6 blocs</text>
+<line x1="408.0" y1="510.5" x2="465.0" y2="548.16" stroke="#e0823d" stroke-width="2.2" marker-end="url(#ae0823d)"/>
+<rect x="494" y="647.0" width="54" height="22" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M494,647.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<path d="M548,647.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#b86b32" stroke="#7b4822" stroke-width="1"/>
+<text x="482" y="656" font-size="14.5" fill="#e0823d" text-anchor="end" font-weight="700">512</text>
+<text x="482" y="673" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">3 blocs</text>
+<line x1="465.0" y1="591.0" x2="524.0" y2="636.84" stroke="#e0823d" stroke-width="2.2" marker-end="url(#ae0823d)"/>
+<line x1="494.84" y1="574" x2="606" y2="574" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="610" y="560.0" width="40" height="28" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M610,560.0 l7.840000000000001,-7.840000000000001 h40 l-7.840000000000001,7.840000000000001 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<rect x="650" y="560.0" width="54" height="28" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M650,560.0 l7.840000000000001,-7.840000000000001 h54 l-7.840000000000001,7.840000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M704,560.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<path d="M558.16,658 H677.0 V593.0" fill="none" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="724.84" y="560.0" width="40" height="28" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M724.84,560.0 l7.840000000000001,-7.840000000000001 h40 l-7.840000000000001,7.840000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M764.84,560.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="782.6800000000001" y="579" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">256 + 512 → 256</text>
+<line x1="434.8" y1="490" x2="646" y2="490" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="650" y="472.5" width="30" height="35" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M650,472.5 l9.8,-9.8 h30 l-9.8,9.8 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<rect x="680" y="472.5" width="40" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M680,472.5 l9.8,-9.8 h40 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M720,472.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="747.84" y1="549.16" x2="700.0" y2="512.5" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="742.8" y="472.5" width="30" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M742.8,472.5 l9.8,-9.8 h30 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M772.8,472.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="792.5999999999999" y="495" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">128 + 256 → 128</text>
+<line x1="376.76" y1="406" x2="686" y2="406" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="690" y="385.0" width="22" height="42" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M690,385.0 l11.760000000000002,-11.760000000000002 h22 l-11.760000000000002,11.760000000000002 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<rect x="712" y="385.0" width="30" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M712,385.0 l11.760000000000002,-11.760000000000002 h30 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M742,385.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="760.8" y1="459.7" x2="727.0" y2="432.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="766.76" y="385.0" width="22" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M766.76,385.0 l11.760000000000002,-11.760000000000002 h22 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M788.76,385.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="810.52" y="411" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">64 + 128 → 64</text>
+<line x1="327.0" y1="322" x2="726" y2="322" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="730" y="297.0" width="22" height="50" fill="#e0823d" stroke="#7b4822" stroke-width="1"/>
+<path d="M730,297.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#eeba94" stroke="#7b4822" stroke-width="1"/>
+<rect x="752" y="297.0" width="22" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M752,297.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M774,297.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="780.76" y1="370.24" x2="763.0" y2="352.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="801.0" y="297.0" width="16" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M801.0,297.0 l14.000000000000002,-14.000000000000002 h16 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M817.0,297.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="841.0" y="327" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">64 + 64 → 32</text>
+<rect x="770" y="209.0" width="16" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M770,209.0 l16.240000000000002,-16.240000000000002 h16 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M786,209.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="812.0" y1="280.0" x2="778.0" y2="272.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="815.24" y="209.0" width="12" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M815.24,209.0 l16.240000000000002,-16.240000000000002 h12 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M827.24,209.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="853.48" y="243" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32 → 16 → masque</text>
+<text x="690" y="222" font-size="14" fill="#c8324a" text-anchor="end" font-weight="700">pas de skip à 512² : l&#x27;encodeur n&#x27;y a aucune carte</text>
+<rect x="1080" y="192" width="272" height="506" rx="8" fill="#fbf0e8" stroke="#ebae81" stroke-width="1.2"/>
+<text x="1096" y="219.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Ce qui le caractérise</text>
+<text x="1096" y="239.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="260.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Encodeur emprunté</text>
+<text x="1096" y="280.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">ResNet-34, pré-entraîné sur</text>
+<text x="1096" y="301.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">ImageNet (photos).</text>
+<text x="1096" y="322.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="342.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Bloc résiduel</text>
+<text x="1096" y="363.20000000000005" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">sortie = F(x) + x : on peut</text>
+<text x="1096" y="383.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">empiler beaucoup de couches.</text>
+<text x="1096" y="404.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="425.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Décodeur classique</text>
+<text x="1096" y="445.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Plus proche voisin, concat,</text>
+<text x="1096" y="466.20000000000005" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">puis 2 convolutions.</text>
+<text x="1096" y="486.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="507.40000000000003" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">24,4 M de paramètres</text>
+<text x="1096" y="528.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">21,3 M dans l&#x27;encodeur,</text>
+<text x="1096" y="548.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">3,2 M dans le décodeur.</text>
+<text x="1096" y="569.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="589.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Profondeur fixe</text>
+<text x="1096" y="610.4000000000001" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Arrêt à 16² : 5 divisions</text>
+<text x="1096" y="631.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">par 2, quelles que soient</text>
+<text x="1096" y="651.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">les données.</text>
+<rect x="30" y="738" width="1340" height="758" rx="8" fill="#fff" stroke="#d5d9e2" stroke-width="1.2"/>
+<rect x="30" y="738" width="9" height="758" rx="3" fill="#4a7ebb"/>
+<text x="56" y="772" font-size="20" fill="#1c2230" text-anchor="start" font-weight="700">B · nnU-Net (configuration 2D standard)</text>
+<text x="1350" y="771" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">PRÉVU, NON CODÉ · schéma déduit des règles</text>
+<line x1="128" y1="846" x2="1060" y2="846" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="851" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">512²</text>
+<line x1="128" y1="930" x2="1060" y2="930" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="935" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">256²</text>
+<line x1="128" y1="1014" x2="1060" y2="1014" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1019" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">128²</text>
+<line x1="128" y1="1098" x2="1060" y2="1098" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1103" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">64²</text>
+<line x1="128" y1="1182" x2="1060" y2="1182" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1187" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">32²</text>
+<line x1="128" y1="1266" x2="1060" y2="1266" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1271" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">16²</text>
+<line x1="128" y1="1350" x2="1060" y2="1350" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1355" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">8²</text>
+<line x1="128" y1="1434" x2="1060" y2="1434" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1439" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">4²</text>
+<rect x="176" y="817.0" width="5" height="58" fill="#aab2c0" stroke="#5e626a" stroke-width="1"/>
+<path d="M176,817.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#d0d5dc" stroke="#5e626a" stroke-width="1"/>
+<path d="M181,817.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#8b929d" stroke="#5e626a" stroke-width="1"/>
+<text x="180" y="894" font-size="13.5" fill="#4d5566" text-anchor="middle" font-weight="700">image : 1</text>
+<line x1="200" y1="820" x2="281" y2="820" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="286" y="817.0" width="16" height="58" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M286,817.0 l16.240000000000002,-16.240000000000002 h16 l-16.240000000000002,16.240000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M302,817.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="274" y="844" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">32</text>
+<text x="274" y="861" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv</text>
+<rect x="322" y="905.0" width="22" height="50" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M322,905.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M344,905.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="310" y="928" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">64</text>
+<text x="310" y="945" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="297.0" y1="878.0" x2="336.0" y2="887.0" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="358" y="993.0" width="30" height="42" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M358,993.0 l11.760000000000002,-11.760000000000002 h30 l-11.760000000000002,11.760000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M388,993.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="346" y="1012" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">128</text>
+<text x="346" y="1029" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="336.0" y1="958.0" x2="376.0" y2="977.24" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="394" y="1080.5" width="40" height="35" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M394,1080.5 l9.8,-9.8 h40 l-9.8,9.8 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M434,1080.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="382" y="1096" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">256</text>
+<text x="382" y="1113" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="376.0" y1="1038.0" x2="417.0" y2="1066.7" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="430" y="1168.0" width="54" height="28" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M430,1168.0 l7.840000000000001,-7.840000000000001 h54 l-7.840000000000001,7.840000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M484,1168.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="418" y="1180" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">512</text>
+<text x="418" y="1197" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="417.0" y1="1118.5" x2="460.0" y2="1156.16" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="466" y="1255.0" width="54" height="22" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M466,1255.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M520,1255.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="454" y="1264" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">512</text>
+<text x="454" y="1281" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="460.0" y1="1199.0" x2="496.0" y2="1244.84" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="502" y="1341.5" width="54" height="17" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M502,1341.5 l4.760000000000001,-4.760000000000001 h54 l-4.760000000000001,4.760000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M556,1341.5 l4.760000000000001,-4.760000000000001 v17 l-4.760000000000001,4.760000000000001 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="490" y="1348" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">512</text>
+<text x="490" y="1365" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="496.0" y1="1280.0" x2="532.0" y2="1332.74" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<rect x="538" y="1427.5" width="54" height="13" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M538,1427.5 l3.6400000000000006,-3.6400000000000006 h54 l-3.6400000000000006,3.6400000000000006 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<path d="M592,1427.5 l3.6400000000000006,-3.6400000000000006 v13 l-3.6400000000000006,3.6400000000000006 z" fill="#3d6799" stroke="#294567" stroke-width="1"/>
+<text x="526" y="1432" font-size="14.5" fill="#4a7ebb" text-anchor="end" font-weight="700">512</text>
+<text x="526" y="1449" font-size="13" fill="#4d5566" text-anchor="end" font-weight="400">2 conv (pas 2)</text>
+<line x1="532.0" y1="1361.5" x2="568.0" y2="1419.86" stroke="#4a7ebb" stroke-width="2.2" marker-end="url(#a4a7ebb)"/>
+<line x1="565.76" y1="1350" x2="616" y2="1350" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="620" y="1341.5" width="54" height="17" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M620,1341.5 l4.760000000000001,-4.760000000000001 h54 l-4.760000000000001,4.760000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="674" y="1341.5" width="54" height="17" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M674,1341.5 l4.760000000000001,-4.760000000000001 h54 l-4.760000000000001,4.760000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M728,1341.5 l4.760000000000001,-4.760000000000001 v17 l-4.760000000000001,4.760000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<path d="M599.64,1434 H701.0 V1363.5" fill="none" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="745.76" y="1341.5" width="54" height="17" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M745.76,1341.5 l4.760000000000001,-4.760000000000001 h54 l-4.760000000000001,4.760000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M799.76,1341.5 l4.760000000000001,-4.760000000000001 v17 l-4.760000000000001,4.760000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="814.52" y="1355" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">512 + 512 → 512</text>
+<line x1="531.16" y1="1266" x2="644" y2="1266" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="648" y="1255.0" width="54" height="22" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M648,1255.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="702" y="1255.0" width="54" height="22" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M702,1255.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M756,1255.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="775.76" y1="1333.74" x2="729.0" y2="1282.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="775.16" y="1255.0" width="54" height="22" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M775.16,1255.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M829.16,1255.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="845.3199999999999" y="1271" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">512 + 512 → 512</text>
+<circle cx="971.8199999999999" cy="1266" r="6" fill="#c8324a"/>
+<line x1="496.84" y1="1182" x2="672" y2="1182" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="676" y="1168.0" width="54" height="28" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M676,1168.0 l7.840000000000001,-7.840000000000001 h54 l-7.840000000000001,7.840000000000001 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="730" y="1168.0" width="54" height="28" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M730,1168.0 l7.840000000000001,-7.840000000000001 h54 l-7.840000000000001,7.840000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M784,1168.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="805.16" y1="1245.84" x2="757.0" y2="1201.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="804.84" y="1168.0" width="54" height="28" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M804.84,1168.0 l7.840000000000001,-7.840000000000001 h54 l-7.840000000000001,7.840000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M858.84,1168.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="876.6800000000001" y="1187" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">512 + 512 → 512</text>
+<circle cx="1003.1800000000001" cy="1182" r="6" fill="#c8324a"/>
+<line x1="448.8" y1="1098" x2="700" y2="1098" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="704" y="1080.5" width="40" height="35" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M704,1080.5 l9.8,-9.8 h40 l-9.8,9.8 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="744" y="1080.5" width="40" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M744,1080.5 l9.8,-9.8 h40 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M784,1080.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="834.84" y1="1157.16" x2="764.0" y2="1120.5" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="806.8" y="1080.5" width="40" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M806.8,1080.5 l9.8,-9.8 h40 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M846.8,1080.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="866.5999999999999" y="1103" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">256 + 256 → 256</text>
+<circle cx="993.0999999999999" cy="1098" r="6" fill="#c8324a"/>
+<line x1="404.76" y1="1014" x2="728" y2="1014" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="732" y="993.0" width="30" height="42" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M732,993.0 l11.760000000000002,-11.760000000000002 h30 l-11.760000000000002,11.760000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="762" y="993.0" width="30" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M762,993.0 l11.760000000000002,-11.760000000000002 h30 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M792,993.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="829.8" y1="1067.7" x2="777.0" y2="1040.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="816.76" y="993.0" width="30" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M816.76,993.0 l11.760000000000002,-11.760000000000002 h30 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M846.76,993.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="868.52" y="1019" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">128 + 128 → 128</text>
+<circle cx="995.02" cy="1014" r="6" fill="#c8324a"/>
+<line x1="363.0" y1="930" x2="756" y2="930" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="760" y="905.0" width="22" height="50" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M760,905.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="782" y="905.0" width="22" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M782,905.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M804,905.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="834.76" y1="978.24" x2="793.0" y2="960.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="831.0" y="905.0" width="22" height="50" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M831.0,905.0 l14.000000000000002,-14.000000000000002 h22 l-14.000000000000002,14.000000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M853.0,905.0 l14.000000000000002,-14.000000000000002 v50 l-14.000000000000002,14.000000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="877.0" y="935" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">64 + 64 → 64</text>
+<circle cx="979.8" cy="930" r="6" fill="#c8324a"/>
+<line x1="323.24" y1="846" x2="784" y2="846" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="788" y="817.0" width="16" height="58" fill="#4a7ebb" stroke="#294567" stroke-width="1"/>
+<path d="M788,817.0 l16.240000000000002,-16.240000000000002 h16 l-16.240000000000002,16.240000000000002 z" fill="#9bb8da" stroke="#294567" stroke-width="1"/>
+<rect x="804" y="817.0" width="16" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M804,817.0 l16.240000000000002,-16.240000000000002 h16 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M820,817.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<line x1="845.0" y1="888.0" x2="812.0" y2="880.0" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<rect x="849.24" y="817.0" width="16" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M849.24,817.0 l16.240000000000002,-16.240000000000002 h16 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M865.24,817.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="891.48" y="851" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32 + 32 → 32 → masque</text>
+<circle cx="1065.38" cy="846" r="6" fill="#c8324a"/>
+<text x="590" y="834" font-size="14" fill="#4a7ebb" text-anchor="middle" font-weight="700">skip à pleine résolution</text>
+<rect x="1080" y="800" width="272" height="674" rx="8" fill="#e9f0f7" stroke="#89abd3" stroke-width="1.2"/>
+<text x="1096" y="827.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Ce qui le caractérise</text>
+<text x="1096" y="847.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="868.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Une méthode, pas un bloc</text>
+<text x="1096" y="888.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Elle lit le jeu de données et</text>
+<text x="1096" y="909.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">la mémoire GPU visée, puis</text>
+<text x="1096" y="930.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">règle taille d&#x27;imagette, lot,</text>
+<text x="1096" y="950.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">profondeur et canaux.</text>
+<text x="1096" y="971.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="991.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Règle de profondeur</text>
+<text x="1096" y="1012.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Diviser par 2 tant que le côté</text>
+<text x="1096" y="1033.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">vaut au moins 8 px.</text>
+<text x="1096" y="1053.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">512 → 4 : 8 niveaux.</text>
+<text x="1096" y="1074.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1094.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Canaux</text>
+<text x="1096" y="1115.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">32, doublés, plafond de 512.</text>
+<text x="1096" y="1136.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1156.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Supervision profonde</text>
+<text x="1096" y="1177.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">L&#x27;erreur est aussi calculée</text>
+<text x="1096" y="1197.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">de 256² à 16².</text>
+<text x="1096" y="1218.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1239.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Sans pré-entraînement</text>
+<text x="1096" y="1259.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">par défaut. Env. 46,3 M de</text>
+<text x="1096" y="1280.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">paramètres (recalculés).</text>
+<text x="1096" y="1300.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1321.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Variante ResEnc M / L / XL</text>
+<text x="1096" y="1342.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Même U ; encodeur résiduel :</text>
+<text x="1096" y="1362.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">1-3-4-6-6-6-6-6 blocs ;</text>
+<text x="1096" y="1383.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">1 conv par étage du décodeur.</text>
+<text x="1096" y="1403.8000000000002" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Canaux de départ : 32.</text>
+<rect x="30" y="1514" width="1340" height="650" rx="8" fill="#fff" stroke="#d5d9e2" stroke-width="1.2"/>
+<rect x="30" y="1514" width="9" height="650" rx="3" fill="#8b5fbf"/>
+<text x="56" y="1548" font-size="20" fill="#1c2230" text-anchor="start" font-weight="700">C · U-Net v2 (Peng et al., 2023)</text>
+<text x="1350" y="1547" font-size="14.5" fill="#8b5fbf" text-anchor="end" font-weight="700">HORS PROJET · d&#x27;après le code des auteurs</text>
+<line x1="128" y1="1622" x2="1060" y2="1622" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1627" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">512²</text>
+<line x1="128" y1="1706" x2="1060" y2="1706" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1711" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">256²</text>
+<line x1="128" y1="1790" x2="1060" y2="1790" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1795" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">128²</text>
+<line x1="128" y1="1874" x2="1060" y2="1874" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1879" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">64²</text>
+<line x1="128" y1="1958" x2="1060" y2="1958" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="1963" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">32²</text>
+<line x1="128" y1="2042" x2="1060" y2="2042" stroke="#d5d9e2" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="56" y="2047" font-size="15" fill="#4d5566" text-anchor="start" font-weight="700">16²</text>
+<rect x="176" y="1593.0" width="8" height="58" fill="#aab2c0" stroke="#5e626a" stroke-width="1"/>
+<path d="M176,1593.0 l16.240000000000002,-16.240000000000002 h8 l-16.240000000000002,16.240000000000002 z" fill="#d0d5dc" stroke="#5e626a" stroke-width="1"/>
+<path d="M184,1593.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#8b929d" stroke="#5e626a" stroke-width="1"/>
+<text x="184" y="1670" font-size="13.5" fill="#4d5566" text-anchor="middle" font-weight="700">image : 3</text>
+<path d="M204,1628 H300 V1750" fill="none" stroke="#8b5fbf" stroke-width="2.2" marker-end="url(#a8b5fbf)"/>
+<text x="312" y="1696" font-size="14" fill="#c8324a" text-anchor="start" font-weight="700">découpage en patchs, pas 4 :</text>
+<text x="312" y="1724" font-size="14" fill="#c8324a" text-anchor="start" font-weight="700">aucune carte à 512² ni à 256²</text>
+<rect x="286" y="1769.0" width="22" height="42" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M286,1769.0 l11.760000000000002,-11.760000000000002 h22 l-11.760000000000002,11.760000000000002 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M308,1769.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<text x="274" y="1795" font-size="14.5" fill="#8b5fbf" text-anchor="end" font-weight="700">64</text>
+<line x1="324.76" y1="1790" x2="555" y2="1790" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="334" y="1856.5" width="30" height="35" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M334,1856.5 l9.8,-9.8 h30 l-9.8,9.8 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M364,1856.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<text x="322" y="1879" font-size="14.5" fill="#8b5fbf" text-anchor="end" font-weight="700">128</text>
+<line x1="300.0" y1="1814.0" x2="352.0" y2="1842.7" stroke="#8b5fbf" stroke-width="2.2" marker-end="url(#a8b5fbf)"/>
+<line x1="378.8" y1="1874" x2="555" y2="1874" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="382" y="1944.0" width="44" height="28" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M382,1944.0 l7.840000000000001,-7.840000000000001 h44 l-7.840000000000001,7.840000000000001 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M426,1944.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<text x="370" y="1963" font-size="14.5" fill="#8b5fbf" text-anchor="end" font-weight="700">320</text>
+<line x1="352.0" y1="1894.5" x2="407.0" y2="1932.16" stroke="#8b5fbf" stroke-width="2.2" marker-end="url(#a8b5fbf)"/>
+<line x1="438.84" y1="1958" x2="555" y2="1958" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<rect x="430" y="2031.0" width="54" height="22" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M430,2031.0 l6.16,-6.16 h54 l-6.16,6.16 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M484,2031.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<text x="418" y="2047" font-size="14.5" fill="#8b5fbf" text-anchor="end" font-weight="700">512</text>
+<line x1="407.0" y1="1975.0" x2="460.0" y2="2020.84" stroke="#8b5fbf" stroke-width="2.2" marker-end="url(#a8b5fbf)"/>
+<line x1="495.16" y1="2042" x2="555" y2="2042" stroke="#6b7280" stroke-width="2" marker-end="url(#a6b7280)"/>
+<line x1="594" y1="1790" x2="745" y2="1790" stroke="#c8324a" stroke-width="2.4" marker-end="url(#ac8324a)"/>
+<line x1="594" y1="1790" x2="745" y2="1874" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1790" x2="745" y2="1958" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1790" x2="745" y2="2042" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1874" x2="745" y2="1790" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1874" x2="745" y2="1874" stroke="#c8324a" stroke-width="2.4" marker-end="url(#ac8324a)"/>
+<line x1="594" y1="1874" x2="745" y2="1958" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1874" x2="745" y2="2042" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1958" x2="745" y2="1790" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1958" x2="745" y2="1874" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="1958" x2="745" y2="1958" stroke="#c8324a" stroke-width="2.4" marker-end="url(#ac8324a)"/>
+<line x1="594" y1="1958" x2="745" y2="2042" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="2042" x2="745" y2="1790" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="2042" x2="745" y2="1874" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="2042" x2="745" y2="1958" stroke="#db7a89" stroke-width="1.3"/>
+<line x1="594" y1="2042" x2="745" y2="2042" stroke="#c8324a" stroke-width="2.4" marker-end="url(#ac8324a)"/>
+<rect x="560" y="1769.0" width="16" height="42" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M560,1769.0 l11.760000000000002,-11.760000000000002 h16 l-11.760000000000002,11.760000000000002 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M576,1769.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<circle cx="760" cy="1790" r="13" fill="#fff" stroke="#c8324a" stroke-width="2.2"/>
+<text x="760" y="1796" font-size="18" fill="#c8324a" text-anchor="middle" font-weight="700">×</text>
+<rect x="560" y="1856.5" width="16" height="35" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M560,1856.5 l9.8,-9.8 h16 l-9.8,9.8 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M576,1856.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<circle cx="760" cy="1874" r="13" fill="#fff" stroke="#c8324a" stroke-width="2.2"/>
+<text x="760" y="1880" font-size="18" fill="#c8324a" text-anchor="middle" font-weight="700">×</text>
+<rect x="560" y="1944.0" width="16" height="28" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M560,1944.0 l7.840000000000001,-7.840000000000001 h16 l-7.840000000000001,7.840000000000001 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M576,1944.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<circle cx="760" cy="1958" r="13" fill="#fff" stroke="#c8324a" stroke-width="2.2"/>
+<text x="760" y="1964" font-size="18" fill="#c8324a" text-anchor="middle" font-weight="700">×</text>
+<rect x="560" y="2031.0" width="16" height="22" fill="#8b5fbf" stroke="#4c3469" stroke-width="1"/>
+<path d="M560,2031.0 l6.16,-6.16 h16 l-6.16,6.16 z" fill="#bfa7dc" stroke="#4c3469" stroke-width="1"/>
+<path d="M576,2031.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#724e9d" stroke="#4c3469" stroke-width="1"/>
+<circle cx="760" cy="2042" r="13" fill="#fff" stroke="#c8324a" stroke-width="2.2"/>
+<text x="760" y="2048" font-size="18" fill="#c8324a" text-anchor="middle" font-weight="700">×</text>
+<text x="570" y="2088" font-size="13.5" fill="#4d5566" text-anchor="middle" font-weight="400">attention, puis</text>
+<text x="570" y="2106" font-size="13.5" fill="#4d5566" text-anchor="middle" font-weight="400">conv 1×1 → 32</text>
+<text x="760" y="2088" font-size="13.5" fill="#c8324a" text-anchor="middle" font-weight="700">SDI : produit</text>
+<text x="760" y="2106" font-size="13.5" fill="#c8324a" text-anchor="middle" font-weight="700">des 4 niveaux</text>
+<line x1="775" y1="2042" x2="807" y2="2042" stroke="#c8324a" stroke-width="2" marker-end="url(#ac8324a)"/>
+<rect x="812" y="2031.0" width="16" height="22" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M812,2031.0 l6.16,-6.16 h16 l-6.16,6.16 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M828,2031.0 l6.16,-6.16 v22 l-6.16,6.16 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="843.16" y="2047" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32</text>
+<circle cx="873.16" cy="2042" r="6" fill="#c8324a"/>
+<line x1="775" y1="1958" x2="846" y2="1958" stroke="#c8324a" stroke-width="2" marker-end="url(#ac8324a)"/>
+<line x1="823.0" y1="2021.84" x2="862" y2="1975" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<circle cx="862" cy="1958" r="13" fill="#fff" stroke="#4f9d69" stroke-width="2.2"/>
+<text x="862" y="1964" font-size="18" fill="#4f9d69" text-anchor="middle" font-weight="700">+</text>
+<line x1="876" y1="1958" x2="892" y2="1958" stroke="#4f9d69" stroke-width="2" marker-end="url(#a4f9d69)"/>
+<rect x="896" y="1944.0" width="16" height="28" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M896,1944.0 l7.840000000000001,-7.840000000000001 h16 l-7.840000000000001,7.840000000000001 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M912,1944.0 l7.840000000000001,-7.840000000000001 v28 l-7.840000000000001,7.840000000000001 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="928.84" y="1963" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32</text>
+<circle cx="958.84" cy="1958" r="6" fill="#c8324a"/>
+<line x1="775" y1="1874" x2="888" y2="1874" stroke="#c8324a" stroke-width="2" marker-end="url(#ac8324a)"/>
+<line x1="907.0" y1="1933.16" x2="904" y2="1891" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<circle cx="904" cy="1874" r="13" fill="#fff" stroke="#4f9d69" stroke-width="2.2"/>
+<text x="904" y="1880" font-size="18" fill="#4f9d69" text-anchor="middle" font-weight="700">+</text>
+<line x1="918" y1="1874" x2="934" y2="1874" stroke="#4f9d69" stroke-width="2" marker-end="url(#a4f9d69)"/>
+<rect x="938" y="1856.5" width="16" height="35" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M938,1856.5 l9.8,-9.8 h16 l-9.8,9.8 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M954,1856.5 l9.8,-9.8 v35 l-9.8,9.8 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="972.8" y="1879" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32</text>
+<circle cx="1002.8" cy="1874" r="6" fill="#c8324a"/>
+<line x1="775" y1="1790" x2="930" y2="1790" stroke="#c8324a" stroke-width="2" marker-end="url(#ac8324a)"/>
+<line x1="949.0" y1="1843.7" x2="946" y2="1807" stroke="#4f9d69" stroke-width="2.2" marker-end="url(#a4f9d69)"/>
+<circle cx="946" cy="1790" r="13" fill="#fff" stroke="#4f9d69" stroke-width="2.2"/>
+<text x="946" y="1796" font-size="18" fill="#4f9d69" text-anchor="middle" font-weight="700">+</text>
+<line x1="960" y1="1790" x2="976" y2="1790" stroke="#4f9d69" stroke-width="2" marker-end="url(#a4f9d69)"/>
+<rect x="980" y="1769.0" width="16" height="42" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M980,1769.0 l11.760000000000002,-11.760000000000002 h16 l-11.760000000000002,11.760000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M996,1769.0 l11.760000000000002,-11.760000000000002 v42 l-11.760000000000002,11.760000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="1016.76" y="1795" font-size="14" fill="#4f9d69" text-anchor="start" font-weight="700">32</text>
+<circle cx="1046.76" cy="1790" r="6" fill="#c8324a"/>
+<line x1="991.0" y1="1754.24" x2="991.0" y2="1657" stroke="#c8324a" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#ac8324a)"/>
+<rect x="985.0" y="1593.0" width="5" height="58" fill="#4f9d69" stroke="#2b563a" stroke-width="1"/>
+<path d="M985.0,1593.0 l16.240000000000002,-16.240000000000002 h5 l-16.240000000000002,16.240000000000002 z" fill="#9ec9ac" stroke="#2b563a" stroke-width="1"/>
+<path d="M990.0,1593.0 l16.240000000000002,-16.240000000000002 v58 l-16.240000000000002,16.240000000000002 z" fill="#418156" stroke="#2b563a" stroke-width="1"/>
+<text x="975.0" y="1618" font-size="14" fill="#4f9d69" text-anchor="end" font-weight="700">masque : 1</text>
+<text x="975.0" y="1696" font-size="14" fill="#c8324a" text-anchor="end" font-weight="700">interpolation × 4</text>
+<text x="975.0" y="1724" font-size="14" fill="#c8324a" text-anchor="end" font-weight="700">sans nouveau détail</text>
+<rect x="1080" y="1576" width="272" height="564" rx="8" fill="#f1ecf7" stroke="#b497d5" stroke-width="1.2"/>
+<text x="1096" y="1603.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Ce qui le caractérise</text>
+<text x="1096" y="1623.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1644.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Skips repensés (SDI)</text>
+<text x="1096" y="1664.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Chaque niveau reçoit les 4</text>
+<text x="1096" y="1685.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">niveaux, multipliés entre eux.</text>
+<text x="1096" y="1706.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Pas de concaténation.</text>
+<text x="1096" y="1726.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1747.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Encodeur Transformer</text>
+<text x="1096" y="1767.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">PVTv2-B2 pré-entraîné. Il</text>
+<text x="1096" y="1788.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">attend 3 canaux : mammo à</text>
+<text x="1096" y="1809.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">adapter (ex. copier le canal).</text>
+<text x="1096" y="1829.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1850.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Décodeur très léger</text>
+<text x="1096" y="1870.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Montée, addition, 32 canaux.</text>
+<text x="1096" y="1891.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">0,3 M hors encodeur, sur</text>
+<text x="1096" y="1912.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">env. 25,1 M (recalculés).</text>
+<text x="1096" y="1932.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="1953.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Point faible probable ici</text>
+<text x="1096" y="1973.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">Masque calculé à 128², puis</text>
+<text x="1096" y="1994.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">agrandi × 4 : les spicules</text>
+<text x="1096" y="2015.0" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">risquent d&#x27;être lissés.</text>
+<text x="1096" y="2035.6" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400"></text>
+<text x="1096" y="2056.2" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="700">Ce n&#x27;est pas nnU-Net v2</text>
+<text x="1096" y="2076.8" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">ni une version officielle</text>
+<text x="1096" y="2097.4" font-size="14.5" fill="#1c2230" text-anchor="start" font-weight="400">du U-Net d&#x27;origine.</text>
+<rect x="30" y="2182" width="1340" height="84" rx="8" fill="#fff6e6" stroke="#e2b25a" stroke-width="1.2"/>
+<text x="52" y="2212" font-size="16" fill="#1c2230" text-anchor="start" font-weight="700">« ResEnc32 » n&#x27;est pas un nom standard.</text>
+<text x="52" y="2240" font-size="15" fill="#1c2230" text-anchor="start" font-weight="400">Le projet utilise ResNet-34 (panneau A). ResEnc désigne l&#x27;encodeur résiduel de nnU-Net (M, L, XL), où 32 est le nombre de canaux de départ (panneau B).</text>
+</svg>
