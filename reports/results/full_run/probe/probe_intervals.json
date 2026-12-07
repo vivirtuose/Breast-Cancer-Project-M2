@@ -1,0 +1,97 @@
+{
+  "n_lesions": 270,
+  "n_patients": 132,
+  "n_boot": 2000,
+  "seed": 0,
+  "lesions_less_than_99_percent_visible_at_0.2": 51,
+  "change_from_0_to_0.2": {
+    "unet": {
+      "estimate": -0.263,
+      "ci_low": -0.2899,
+      "ci_high": -0.2359
+    },
+    "forest_b": {
+      "estimate": -0.2006,
+      "ci_low": -0.213,
+      "ci_high": -0.1888
+    },
+    "disc": {
+      "estimate": -0.2614,
+      "ci_low": -0.2731,
+      "ci_high": -0.2495
+    },
+    "forest_a": {
+      "estimate": 0.0065,
+      "ci_low": 0.0014,
+      "ci_high": 0.0118
+    }
+  },
+  "differences": {
+    "0.0": {
+      "unet - forest_b": {
+        "estimate": 0.0453,
+        "ci_low": 0.025,
+        "ci_high": 0.0647
+      },
+      "unet - disc": {
+        "estimate": 0.0904,
+        "ci_low": 0.0653,
+        "ci_high": 0.1132
+      },
+      "unet - forest_a": {
+        "estimate": 0.308,
+        "ci_low": 0.2839,
+        "ci_high": 0.3309
+      },
+      "forest_b - forest_a": {
+        "estimate": 0.2626,
+        "ci_low": 0.2487,
+        "ci_high": 0.2781
+      }
+    },
+    "0.1": {
+      "unet - forest_b": {
+        "estimate": 0.0373,
+        "ci_low": 0.0164,
+        "ci_high": 0.058
+      },
+      "unet - disc": {
+        "estimate": 0.103,
+        "ci_low": 0.0805,
+        "ci_high": 0.1235
+      },
+      "unet - forest_a": {
+        "estimate": 0.2415,
+        "ci_low": 0.2188,
+        "ci_high": 0.2656
+      },
+      "forest_b - forest_a": {
+        "estimate": 0.2043,
+        "ci_low": 0.1909,
+        "ci_high": 0.2183
+      }
+    },
+    "0.2": {
+      "unet - forest_b": {
+        "estimate": -0.017,
+        "ci_low": -0.0477,
+        "ci_high": 0.01
+      },
+      "unet - disc": {
+        "estimate": 0.0889,
+        "ci_low": 0.0566,
+        "ci_high": 0.1204
+      },
+      "unet - forest_a": {
+        "estimate": 0.0386,
+        "ci_low": 0.0066,
+        "ci_high": 0.0691
+      },
+      "forest_b - forest_a": {
+        "estimate": 0.0556,
+        "ci_low": 0.0421,
+        "ci_high": 0.0692
+      }
+    }
+  }
+}

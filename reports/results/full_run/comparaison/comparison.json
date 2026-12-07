@@ -1,0 +1,266 @@
+{
+  "n_boot": 2000,
+  "seed": 0,
+  "inputs": {
+    "disc": {
+      "path": "full_run\\resultats\\disc\\predictions\\val_metrics.csv",
+      "sha256": "baf900118a8cfb79d2260fcbd23f2ff4a415af4b6706a7ea6ea5e3c87f28e603"
+    },
+    "forest_a": {
+      "path": "full_run\\resultats\\forest_a\\predictions\\val_metrics.csv",
+      "sha256": "3a591637a42f7a241d274fd5b72882152f11ac8e7638c66b230886410693e572"
+    },
+    "forest_b": {
+      "path": "full_run\\resultats\\forest_b\\predictions\\val_metrics.csv",
+      "sha256": "0f61f2cc94b4bfbb1901c230dd1fca8b81fa0bd94e556a2ffbdc1f5f47db252a"
+    },
+    "unet": {
+      "path": "full_run\\resultats\\unet\\predictions\\val_metrics.csv",
+      "sha256": "e10a1518ba5373766c2259266dece5b7b374610d3f5e81f0dcb684c58638f67c"
+    }
+  },
+  "scores": [
+    {
+      "metric": "mean_dice_lesion",
+      "method": "disc",
+      "n_patches": 270,
+      "estimate": 0.7478914296296295,
+      "ci_low": 0.7288156376219511,
+      "ci_high": 0.7675204567869238
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "method": "forest_a",
+      "n_patches": 270,
+      "estimate": 0.5303065370370371,
+      "ci_low": 0.5066354993012483,
+      "ci_high": 0.5531461340604072
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "method": "forest_b",
+      "n_patches": 270,
+      "estimate": 0.7929358333333334,
+      "ci_low": 0.7737213059953144,
+      "ci_high": 0.8115115959570662
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "method": "unet",
+      "n_patches": 270,
+      "estimate": 0.8382850777777778,
+      "ci_low": 0.8211541345668768,
+      "ci_high": 0.8528144740769712
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "method": "disc",
+      "n_patches": 270,
+      "estimate": 0.6124198888888889,
+      "ci_low": 0.5901695115083025,
+      "ci_high": 0.6354194494601328
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "method": "forest_a",
+      "n_patches": 270,
+      "estimate": 0.3786657074074074,
+      "ci_low": 0.35625899728442517,
+      "ci_high": 0.400473700568563
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "method": "forest_b",
+      "n_patches": 270,
+      "estimate": 0.6749511185185185,
+      "ci_low": 0.6515423257477048,
+      "ci_high": 0.6983082779049897
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "method": "unet",
+      "n_patches": 270,
+      "estimate": 0.7372462444444444,
+      "ci_low": 0.717177693046133,
+      "ci_high": 0.7547942402018826
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "method": "disc",
+      "n_patches": 255,
+      "estimate": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "method": "forest_a",
+      "n_patches": 255,
+      "estimate": 0.9803921568627451,
+      "ci_low": 0.9623411226020367,
+      "ci_high": 0.9960474308300395
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "method": "forest_b",
+      "n_patches": 255,
+      "estimate": 0.9764705882352941,
+      "ci_low": 0.9527465316835395,
+      "ci_high": 0.9958860283047275
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "method": "unet",
+      "n_patches": 255,
+      "estimate": 0.27450980392156865,
+      "ci_low": 0.21721311475409835,
+      "ci_high": 0.334646061423597
+    }
+  ],
+  "differences": [
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "forest_a - disc",
+      "estimate": -0.2175848925925924,
+      "ci_low": -0.24432058088117137,
+      "ci_high": -0.1908386816732805,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "forest_b - disc",
+      "estimate": 0.045044403703703884,
+      "ci_low": 0.022563634983054304,
+      "ci_high": 0.06703879067059411,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "unet - disc",
+      "estimate": 0.09039364814814832,
+      "ci_low": 0.06526392546006951,
+      "ci_high": 0.11320256404040402,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "forest_b - forest_a",
+      "estimate": 0.2626292962962963,
+      "ci_low": 0.24873003024809176,
+      "ci_high": 0.2781025709501379,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "unet - forest_a",
+      "estimate": 0.3079785407407407,
+      "ci_low": 0.28391600422364416,
+      "ci_high": 0.33093482035993854,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_dice_lesion",
+      "difference": "unet - forest_b",
+      "estimate": 0.045349244444444436,
+      "ci_low": 0.025001951540716022,
+      "ci_high": 0.06472868367931994,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "forest_a - disc",
+      "estimate": -0.23375418148148147,
+      "ci_low": -0.2621936337937743,
+      "ci_high": -0.20642800713078377,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "forest_b - disc",
+      "estimate": 0.06253122962962965,
+      "ci_low": 0.03624430958823016,
+      "ci_high": 0.08894863652356114,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "unet - disc",
+      "estimate": 0.12482635555555555,
+      "ci_low": 0.09708932630582078,
+      "ci_high": 0.15101587374848702,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "forest_b - forest_a",
+      "estimate": 0.2962854111111111,
+      "ci_low": 0.2806127649521604,
+      "ci_high": 0.31231716344713195,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "unet - forest_a",
+      "estimate": 0.358580537037037,
+      "ci_low": 0.33577945740922155,
+      "ci_high": 0.3797380264423415,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "mean_iou_lesion",
+      "difference": "unet - forest_b",
+      "estimate": 0.0622951259259259,
+      "ci_low": 0.0390648953417111,
+      "ci_high": 0.08501678591273237,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "forest_a - disc",
+      "estimate": -0.019607843137254943,
+      "ci_low": -0.03765887739796325,
+      "ci_high": -0.0039525691699604515,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "forest_b - disc",
+      "estimate": -0.02352941176470591,
+      "ci_low": -0.04725346831646047,
+      "ci_high": -0.004113971695272496,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "unet - disc",
+      "estimate": -0.7254901960784313,
+      "ci_low": -0.7827868852459017,
+      "ci_high": -0.665353938576403,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "forest_b - forest_a",
+      "estimate": -0.0039215686274509665,
+      "ci_low": -0.02469648071307822,
+      "ci_high": 0.01550538412813322,
+      "ci_excludes_zero": false
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "unet - forest_a",
+      "estimate": -0.7058823529411764,
+      "ci_low": -0.7640449438202247,
+      "ci_high": -0.6448887914540816,
+      "ci_excludes_zero": true
+    },
+    {
+      "metric": "background_false_positive_rate",
+      "difference": "unet - forest_b",
+      "estimate": -0.7019607843137254,
+      "ci_low": -0.7601479764797647,
+      "ci_high": -0.6403162055335969,
+      "ci_excludes_zero": true
+    }
+  ]
+}

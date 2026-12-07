@@ -1,0 +1,6 @@
+{
+  "n_patches": 525,
+  "mean_dice_lesion": 0.5303065262864356,
+  "mean_iou_lesion": 0.37866568840669734,
+  "background_false_positive_rate": 0.9803921568627451
+}
