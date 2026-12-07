@@ -1,6 +1,8 @@
 # Segmentation des masses mammaires sur CBIS-DDSM
 
-Projet M2 · module MLB · Rennes 2026–2027 — Emily, Baptiste, Vivian.
+Projet M2 · module MLB · Rennes 2026–2027
+
+Emily, Baptiste, Vivian.
 
 **Question :** peut-on prédire si chaque pixel d'une mammographie appartient à une masse (1) ou au
 fond (0), et un modèle d'apprentissage (U-Net, Random Forest) segmente-t-il efficacement les masses ?
@@ -186,5 +188,3 @@ Pièges : en YAML, écrire `3.0e-4` et non `3e-4` (sinon c'est une chaîne). L'o
 - [Cours](cours/00_index.md) et [carte du projet](schemas/cbis_ddsm_project_map_fr.svg).
 - `sdata2017177.pdf` : Lee et al., *Scientific Data*, 2017 (description de CBIS-DDSM).
 - `Evaluation.pdf` : consignes de l'enseignement.
-
-Ce dépôt est un projet d'enseignement : il ne constitue pas un dispositif médical validé.
